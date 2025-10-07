@@ -13,6 +13,10 @@
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response('Hello World!');
+		return import('@payloadcms/sdk').then((m) =>
+			new m.PayloadSDK({ baseURL: '<PAYLOAD_ORIGIN>/api' })
+				.findGlobal({ slug: '<GLOBAL_SLUG>' })
+				.then((result) => new Response(JSON.stringify(result)))
+		);
 	},
 } satisfies ExportedHandler<Env>;
